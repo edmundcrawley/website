@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jingle Bells Trio · Bradley Lane Christmas Concert</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #161412; --paper: #FDF6DB; --card: #211e1b; --line: #3a3530; --muted: #b9b09a;
+          --holly: #c8463c; --pine: #5f9e6e; --gold: #e2b44a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: Rockwell, "Roboto Slab", Georgia, serif; line-height: 1.45; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 120px; }
+  a { color: var(--paper); }
+  header { text-align: center; margin-bottom: 26px; }
+  .k { letter-spacing: .2em; font-size: 14px; color: var(--muted); }
+  h1 { font-weight: 800; font-size: clamp(32px, 6.5vw, 56px); margin: 4px 0 6px; line-height: 1.05; }
+  header p { margin: 4px auto; max-width: 640px; color: var(--muted); }
+
+  .how { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 22px 0 34px; font-size: 15px; }
+  .how h2 { font-size: 17px; margin: 0 0 8px; }
+  .how ul { margin: 0; padding-left: 20px; } .how li { margin: 4px 0; }
+  .lv { display: inline-block; font-size: 12px; font-weight: 500; letter-spacing: .04em; padding: 2px 9px; border-radius: 20px; white-space: nowrap; vertical-align: 1px; }
+  .lv.be { background: #1f3326; color: #a9dbb5; } .lv.new { background: #3a3018; color: #f3d58a; }
+
+  section.piece { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 18px; margin: 0 0 30px; border-top: 6px solid var(--holly); }
+  .ph { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+  .ph h2 { font-size: clamp(26px, 4.6vw, 36px); font-weight: 800; margin: 0; }
+  .meta { color: var(--muted); font-size: 15px; }
+  .tag { margin: 6px 0 16px; font-size: 17px; }
+  .top { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 30px; font-weight: 800; font-size: 15px; text-decoration: none; border: 2px solid var(--paper); cursor: pointer; font-family: inherit; }
+  .btn.solid { background: var(--paper); color: var(--ink); } .btn.line { background: transparent; color: var(--paper); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.part { font-weight: 800; white-space: nowrap; }
+  td.role { color: #e9e1c7; } td.role .lv { margin-right: 6px; }
+  td.dl { white-space: nowrap; text-align: right; }
+  .chip { display: inline-block; margin: 2px 0 2px 6px; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; background: #2a2622; }
+  .chip:hover { border-color: var(--paper); }
+  .chip.playing { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  .plan { margin-top: 20px; }
+  .plan h3, .notes h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .plan td:first-child { white-space: nowrap; color: var(--muted); }
+  .plan strong { color: var(--gold); }
+
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+  .notes div { border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+  .notes ul { margin: 0; padding-left: 18px; } .notes li { margin: 5px 0; }
+  .good { background: #1b2a20; } .good h3 { color: #a9dbb5; }
+  .warn { background: #2e2119; } .warn h3 { color: #f0c58a; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; }
+
+  #player { position: fixed; left: 0; right: 0; bottom: 0; background: #0d0c0b; border-top: 1px solid var(--line); padding: 10px 16px; display: none; z-index: 5; }
+  #player.on { display: block; }
+  #player .in { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  #player .t { font-size: 14px; min-width: 0; flex: 0 1 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #player audio { flex: 1; min-width: 0; height: 40px; }
+  #player button { background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; padding: 0 4px; }
+
+  @media (max-width: 700px) {
+    section.piece { padding: 18px 14px 14px; }
+    .notes { grid-template-columns: 1fr; }
+    .parts thead { display: none; }
+    .parts tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .parts tr:last-child { border-bottom: 0; }
+    .parts td { border: 0; padding: 0; }
+    .parts td.dl { grid-column: 1 / -1; text-align: left; white-space: normal; margin-top: 6px; }
+    .chip { margin: 2px 6px 2px 0; }
+    #player .in { flex-wrap: wrap; gap: 4px 10px; } #player .t { flex-basis: calc(100% - 40px); }
+  }
+</style></head>
+<body><main>
+<header>
+  <div class="k">BRADLEY LANE · CHRISTMAS 2026</div>
+  <h1>Jingle Bells Trio</h1>
+  <p>An easy trio for violin, piano and cello, for beginners. Every part has the note name inside each note. Find your part, print it, practise along with the audio.</p>
+</header>
+
+<div class="how">
+  <h2>How to use this page</h2>
+  <ul>
+    <li><strong>Find your instrument</strong>, then open your part (PDF) and print it. Each part fits on one page and has a “How to play it” box at the bottom.</li>
+    <li><strong>Practice tracks</strong> play your part loud with the other two quiet, after one bar of clicks to count you in. Start with the <em>slow</em> version.</li>
+    <li>The audio is computer-generated, so use it for notes and timing, not for tone.</li>
+    <li>If you'd rather practise offline, tap a track and use the player's ⋮ menu (or right-click the button) to download it.</li>
+  </ul>
+</div>
+
+<section class="piece">
+  <div class="ph"><h2>Jingle Bells</h2><span class="meta">D major · 4/4 · ♩ = 100 · 32 bars · about 1:20</span></div>
+  <p class="tag">The tune gets passed around. The piano plays it all the way through, the violin joins in for the first chorus, and the cello takes over for the second.</p>
+  <div class="top">
+    <a class="btn solid trk" href="audio/full-trio.mp3" data-t="Jingle Bells: full trio">▶ Listen to the whole piece</a>
+    <a class="btn line" href="pdf/00-full-score.pdf" target="_blank" rel="noopener">📄 Full score</a>
+  </div>
+
+  <table class="parts"><thead><tr><th>Part</th><th>Level &amp; what you play</th><th style="text-align:right">Music &amp; practice tracks</th></tr></thead><tbody>
+    <tr><td class="part">Violin</td>
+      <td class="role"><span class="lv be">Beginner · 1st position</span> Soft open strings in the verse, <strong>the tune in the first chorus</strong>, then quiet open strings while the cello has the tune. Fingers 1, 2, 3 on the D string only.</td>
+      <td class="dl"><a class="chip" href="pdf/violin.pdf" target="_blank" rel="noopener">📄 Part</a><a class="chip trk" href="audio/violin-practice-slow-72bpm.mp3" data-t="Jingle Bells: violin practice, slow">▶ Slow (72)</a><a class="chip trk" href="audio/violin-practice.mp3" data-t="Jingle Bells: violin practice">▶ Full speed</a></td></tr>
+    <tr><td class="part">Piano</td>
+      <td class="role"><span class="lv be">Beginner · right hand</span> <strong>The tune all the way through</strong>, with the words under the notes. Start with your thumb on the D just above middle C.</td>
+      <td class="dl"><a class="chip" href="pdf/piano.pdf" target="_blank" rel="noopener">📄 Part</a><a class="chip trk" href="audio/piano-practice-slow-72bpm.mp3" data-t="Jingle Bells: piano practice, slow">▶ Slow (72)</a><a class="chip trk" href="audio/piano-practice.mp3" data-t="Jingle Bells: piano practice">▶ Full speed</a></td></tr>
+    <tr><td class="part">Cello</td>
+      <td class="role"><span class="lv be">Beginner · pizzicato</span> Plucked open strings (D, G, A) as the bass for the verse and first chorus, then <strong>the tune in the second chorus</strong>.</td>
+      <td class="dl"><a class="chip" href="pdf/cello.pdf" target="_blank" rel="noopener">📄 Part</a><a class="chip trk" href="audio/cello-practice-slow-72bpm.mp3" data-t="Jingle Bells: cello practice, slow">▶ Slow (72)</a><a class="chip trk" href="audio/cello-practice.mp3" data-t="Jingle Bells: cello practice">▶ Full speed</a></td></tr>
+  </tbody></table>
+
+  <div class="plan">
+    <h3>Who has the tune</h3>
+    <table><tbody>
+      <tr><td>Bars 1–16 · Verse</td><td><strong>Piano</strong>. Cello plucks the bass, violin plays soft open strings.</td></tr>
+      <tr><td>Bars 17–24 · Chorus</td><td><strong>Piano + violin</strong>. Cello plucks the bass.</td></tr>
+      <tr><td>Bars 25–32 · Chorus again</td><td><strong>Piano + cello</strong>. Violin plays soft open strings underneath.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="notes">
+    <div class="good"><h3>What works</h3><ul>
+      <li>Everyone gets the tune at some point, and everyone plays all the way through.</li>
+      <li>All three parts are exactly 32 bars with no pick-up, so you count “1, 2, 3, 4” together and finish together.</li>
+      <li>Most of the violin and cello notes are open strings. The violin's tune uses only fingers 1, 2 and 3.</li>
+      <li>The piano and cello parts work on their own as a duet, so the trio still works if the violinist can't make it.</li>
+    </ul></div>
+    <div class="warn"><h3>Watch out for</h3><ul>
+      <li>The cello's tune in the last chorus is plucked, so it's quiet. The violin should play very softly there, and the piano can play lighter too.</li>
+      <li>Violin, bar 19 (“jingle all the way”): F♯ A D E crosses from the D string to the A string and back.</li>
+      <li>The piano and cello parts were written as a duet, so they say “Partner part” and “both parts”. The violin part fits with them as they are.</li>
+      <li>Keep a steady beat. With no conductor, agree who counts in (the piano is a good choice).</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer>Jingle Bells is by J. S. Pierpont (1822–1893). The piano and cello parts are the original easy duet; the violin part was added for this concert.</footer>
+</main>
+
+<div id="player"><div class="in"><span class="t" id="ptitle"></span><audio id="audio" controls preload="none"></audio><button id="pclose" aria-label="Close player">×</button></div></div>
+
+<script>
+const player = document.getElementById("player"), audio = document.getElementById("audio"), ptitle = document.getElementById("ptitle");
+let current = null;
+document.addEventListener("click", e => {
+  const t = e.target.closest("a.trk");
+  if (!t || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (current === t) { audio.paused ? audio.play() : audio.pause(); return; }
+  if (current) current.classList.remove("playing");
+  current = t; t.classList.add("playing");
+  audio.src = t.getAttribute("href"); ptitle.textContent = t.dataset.t;
+  player.classList.add("on"); audio.play();
+});
+audio.addEventListener("ended", () => current && current.classList.remove("playing"));
+document.getElementById("pclose").onclick = () => { audio.pause(); player.classList.remove("on"); if (current) current.classList.remove("playing"); current = null; };
+</script>
+</body></html>
