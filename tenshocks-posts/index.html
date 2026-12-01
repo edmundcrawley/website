@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Shocks: posting kit</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root { --ink:#1b2433; --muted:#5b6678; --line:#d9dee6; --bg:#f4f6f9; --card:#fff; --accent:#1f6fbf; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 16px 64px; }
+  h1 { font-size:30px; margin:0 0 4px; } h2 { margin:40px 0 12px; font-size:23px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  ol li { margin:4px 0; } nav a { margin-right:14px; color:var(--accent); }
+  .post { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0; }
+  .head { display:flex; align-items:center; gap:12px; } .head b { font-size:20px; }
+  .len { color:var(--muted); font:13px system-ui, sans-serif; } .over { color:#b3261e; font-weight:700; }
+  button { margin-left:auto; font:600 14px system-ui, sans-serif; padding:7px 14px; border-radius:20px; border:1px solid var(--accent);
+            background:var(--accent); color:#fff; cursor:pointer; }
+  button.done { background:#fff; color:var(--accent); }
+  pre { white-space:pre-wrap; font:16px/1.45 system-ui, -apple-system, sans-serif; margin:10px 0 0; }
+  .media { margin-top:10px; } video { width:100%; border-radius:8px; border:1px solid var(--line); display:block; }
+  .media a { display:inline-block; margin-top:6px; font:14px system-ui, sans-serif; color:var(--accent); }
+</style></head>
+<body><main>
+<h1>Ten Shocks: posting kit</h1>
+<p class="sub">Unlisted page. Drafts and clips for announcing the new version of the paper.</p>
+<nav><a href="#x-short-thread-posts">X: short thread (6 posts)</a> <a href="#x-longer-thread-posts">X: longer thread (10 posts)</a> <a href="#linkedin-single-post">LinkedIn (single post)</a></nav>
+
+<h2>How to post</h2>
+<ol>
+  <li><b>Pick one X thread</b>, short or long. Don't post both.</li>
+  <li><b>Download the clips first</b> (the link under each video). On a phone they save to your files or photos.</li>
+  <li><b>On X:</b> start a post, tap <i>Copy text</i> for post 1, paste it, and attach its clip. Tap <b>+</b> to add the next post. Repeat until the last post, then <i>Post all</i>.</li>
+  <li><b>Optional:</b> replace "Will Gamber" with his @handle, and add a "views are my own" line if the Fed's social media guidance calls for it.</li>
+  <li><b>LinkedIn:</b> start a post, paste the text, attach <code>reel.mp4</code>.</li>
+  <li>After posting, consider pinning the thread to your profile.</li>
+</ol>
+<h2 id="x-short-thread-posts">X: short thread (6 posts)</h2>
+<div class="post">
+<div class="head"><b>1</b><span class="len">239/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Do households cut spending when interest rates rise, holding income fixed?
+
+Keynes thought not. The standard New Keynesian model says yes, and so does HANK with full information.
+
+New version of my paper with Will Gamber has the answer. 🧵</pre>
+<div class="media"><video src="reel.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="reel.mp4" download>Download reel.mp4</a></div>
+</div>
+<div class="post">
+<div class="head"><b>2</b><span class="len">220/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>The answer: Keynes was right, the direct effect is zero.
+
+Rates can still matter a lot for spending. But they get there through investment, jobs and income, not because households postpone spending when saving pays more.</pre>
+</div>
+<div class="post">
+<div class="head"><b>3</b><span class="len">255/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Our trick is to estimate only the household block. Households see two paths, income and interest rates.
+
+Monetary, fiscal and technology shocks move those two paths in very different combinations. For us, each is just another experiment on the same block.</pre>
+</div>
+<div class="post">
+<div class="head"><b>4</b><span class="len">273/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Example: the Romer-Romer monetary tightening.
+
+Full-information HANK says spending should drop right away. It doesn&#x27;t. It falls slowly, in step with income.
+
+Make households slow to update on income and nothing changes. Make them slow to update on rates and the model fits.</pre>
+<div class="media"><video src="slide12.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="slide12.mp4" download>Download slide12.mp4</a></div>
+</div>
+<div class="post">
+<div class="head"><b>5</b><span class="len">248/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Then do it for all ten shocks. Estimated stickiness of rate expectations is about 1 (households basically ignore rate news) for every one of them.
+
+Pooled: 1.00, interval [0.98, 1.00]. Drop any one, two or three shocks and it never goes below 0.98.</pre>
+<div class="media"><video src="slide13.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="slide13.mp4" download>Download slide13.mp4</a></div>
+</div>
+<div class="post">
+<div class="head"><b>6</b><span class="len">205/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Is that just our model? So we let the data draw the whole rate Jacobian, with only smoothness imposed. It still goes to zero.
+
+Paper: edmundcrawley.com/tenshocks.pdf
+20-min narrated slides: edmundcrawley.com/tenshocks-narrated.html</pre>
+<div class="media"><video src="slide16.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="slide16.mp4" download>Download slide16.mp4</a></div>
+</div>
+<h2 id="x-longer-thread-posts">X: longer thread (10 posts)</h2>
+<div class="post">
+<div class="head"><b>1</b><span class="len">239/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Do households cut spending when interest rates rise, holding income fixed?
+
+Keynes thought not. The standard New Keynesian model says yes, and so does HANK with full information.
+
+New version of my paper with Will Gamber has the answer. 🧵</pre>
+<div class="media"><video src="reel.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="reel.mp4" download>Download reel.mp4</a></div>
+</div>
+<div class="post">
+<div class="head"><b>2</b><span class="len">278/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Keynes, in the General Theory: not many people &quot;will alter their way of living because the rate of interest has fallen from 5 to 4 per cent, if their aggregate income is the same as before.&quot;
+
+Note the condition: income held fixed. Rates can still move spending by moving income.</pre>
+<div class="media"><video src="slide2.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="slide2.mp4" download>Download slide2.mp4</a></div>
+</div>
+<div class="post">
+<div class="head"><b>3</b><span class="len">246/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>The answer: Keynes was right, the direct effect is zero.
+
+Rates can still matter a lot for spending, but they get there through investment, jobs and income, not because households postpone spending when saving pays more.
+
+Here&#x27;s how we get there.</pre>
+</div>
+<div class="post">
+<div class="head"><b>4</b><span class="len">280/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Our trick is to estimate only the household block. Households see two paths, income and interest rates. Monetary, fiscal and tech shocks move those paths in very different combinations. For us, each is just another experiment on the same block.
+
+No need to model firms or the Fed.</pre>
+</div>
+<div class="post">
+<div class="head"><b>5</b><span class="len">264/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>The structural version is a standard HANK consumer block, calibrated to the lottery-winner evidence from Norway, plus sticky expectations: each quarter some households miss the news.
+
+With θR = 0 households react to rate news right away. With θR = 1 they never do.</pre>
+<div class="media"><video src="slide9.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="slide9.mp4" download>Download slide9.mp4</a></div>
+</div>
+<div class="post">
+<div class="head"><b>6</b><span class="len">251/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Romer-Romer monetary tightening: full-information HANK says spending should drop right away. It doesn&#x27;t. It falls slowly, in step with income.
+
+Make income expectations sticky and nothing much changes. Make rate expectations sticky and the model fits.</pre>
+<div class="media"><video src="slide12.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="slide12.mp4" download>Download slide12.mp4</a></div>
+</div>
+<div class="post">
+<div class="head"><b>7</b><span class="len">245/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Across all ten shocks (2 monetary, 5 fiscal, 3 technology, every one with local projections in Ramey&#x27;s Handbook chapter), θR is about 1 for every shock.
+
+Pooled: 1.00 [0.98, 1.00]. Drop any one, two or three shocks and it never falls below 0.98.</pre>
+<div class="media"><video src="slide13.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="slide13.mp4" download>Download slide13.mp4</a></div>
+</div>
+<div class="post">
+<div class="head"><b>8</b><span class="len">275/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Is that just the sticky-expectations structure? We drop it and let the data draw the whole rate Jacobian: 66 coefficients, only smoothness imposed, prior centered on full information.
+
+It still goes to zero. First-year response: −0.02%, against −0.47% under full information.</pre>
+<div class="media"><video src="slide16.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="slide16.mp4" download>Download slide16.mp4</a></div>
+</div>
+<div class="post">
+<div class="head"><b>9</b><span class="len">276/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>What this means:
+- HANK needs an extra friction that makes households tune out rate news. Borrowing constraints aren&#x27;t enough.
+- If households ignore future rates, most of the forward guidance puzzle goes away.
+- The firm side of our models has to carry monetary transmission.</pre>
+</div>
+<div class="post">
+<div class="head"><b>10</b><span class="len">137/280</span><button onclick="cp(this)">Copy text</button></div>
+<pre>Paper: edmundcrawley.com/tenshocks.pdf
+20-min narrated slides: edmundcrawley.com/tenshocks-narrated.html
+Full deck: edmundcrawley.com/tenshocks-slides-60.html
+
+Comments very welcome.</pre>
+</div>
+<h2 id="linkedin-single-post">LinkedIn (single post)</h2>
+<div class="post">
+<div class="head"><button onclick="cp(this)">Copy text</button></div>
+<pre>Do households cut back on spending when interest rates rise?
+
+Most people would say yes. But there are two questions hiding in there. Higher rates slow investment and hiring, incomes fall, and spending falls with them. Nobody disputes that part. The harder question is whether rates have a direct effect: if your income stays the same, do you spend less because saving now pays more?
+
+Keynes was skeptical: not many people &quot;will alter their way of living because the rate of interest has fallen from 5 to 4 per cent, if their aggregate income is the same as before.&quot; The standard New Keynesian model says yes, and so do heterogeneous-agent (HANK) models with fully informed households.
+
+In a new version of our paper, Will Gamber and I take this to the data. We estimate only the household side of the economy. Ten macroeconomic shocks (monetary, fiscal and technology) each move income and interest rates in different combinations, so each one is a separate test of how households respond.
+
+The answer is consistent across all ten shocks and two very different methods: the direct effect of interest rates on consumption is essentially zero. Interest rates matter for spending, but through jobs and income, much as Keynes described.
+
+I presented this at Uppsala University&#x27;s conference on the micro and macro of household consumption-saving decisions this week. Thanks to the organizers for a great couple of days.
+
+Paper: https://edmundcrawley.com/tenshocks.pdf
+20-minute narrated slides: https://edmundcrawley.com/tenshocks-narrated.html</pre>
+<div class="media"><video src="reel.mp4#t=3" muted loop playsinline controls preload="metadata"></video><a href="reel.mp4" download>Download reel.mp4</a></div>
+</div>
+</main>
+<script>
+function cp(b) {
+  const t = b.closest('.post').querySelector('pre').textContent;
+  navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copy text'; b.classList.remove('done'); }, 1500); });
+}
+</script>
+</body></html>
