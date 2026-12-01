@@ -4,12 +4,12 @@
     ~/.venvs/tts/Scripts/python.exe tools/build_narration.py --only 7.1 4.3
     python tools/build_narration.py --page                           # page only (stdlib)
 
-Audio: each `### slide.step` block of narration.md is read by Kokoro (voice
+Audio: each `### slide.step` block of narration-20.md is read by Kokoro (voice
 bm_george) into tenshocks-narration/<slide.step>.mp3. A block is only
 re-synthesized when its text (or the voice) changes; tenshocks-narration/
 manifest.json holds the hashes and durations.
 
-Page: tenshocks-narrated.html is generated from tenshocks-slides.html (so edit
+Page: tenshocks-narrated.html is generated from tenshocks-slides-20.html (so edit
 the slides there and re-run with --page), with a player that plays each build
 step's clip and moves on when it ends.
 
@@ -23,8 +23,8 @@ import argparse, hashlib, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NARRATION = ROOT / "narration.md"
-DECK = ROOT / "tenshocks-slides.html"
+NARRATION = ROOT / "narration-20.md"
+DECK = ROOT / "tenshocks-slides-20.html"
 PAGE = ROOT / "tenshocks-narrated.html"
 AUDIO = ROOT / "tenshocks-narration"
 MANIFEST = AUDIO / "manifest.json"
@@ -33,7 +33,7 @@ VOICE, LANG, SPEED = "bm_george", "b", 1.0
 RATE = 24000
 LEAD, GAP_PARA, TAIL = 0.15, 0.45, 0.25  # seconds of silence
 
-# How the voice says names and terms (the lexicon at the end of narration.md),
+# How the voice says names and terms (the lexicon at the end of narration-20.md),
 # as Kokoro/misaki phonemes. Order matters: longer patterns first.
 LEXICON = [
     (r"\btheta-R\b", "[theta](/θˈAtə/) [R](/ˈɑː/)"),
@@ -44,6 +44,11 @@ LEXICON = [
     (r"\bVAR\b", "[V](/vˈiː/) [A](/ˈA/) [R](/ˈɑː/)"),
     (r"\bMIT\b", "[M](/ˈɛm/) [I](/ˈI/) [T](/tˈiː/)"),
     (r"\bB-splines\b", "[B](/bˈiː/) splines"),
+    (r"\bKeynesian\b", "[Keynesian](/kˈAnziən/)"),
+    (r"\bKeynes\b", "[Keynes](/kˈAnz/)"),
+    (r"\bAuclert\b", "[Auclert](/oʊklˈɛə/)"),
+    (r"\bRognlie\b", "[Rognlie](/ɹˈɒɡli/)"),
+    (r"\bStraub\b", "[Straub](/stɹˈaʊb/)"),
     (r"\bEuler\b", "[Euler](/ˈɔɪləɹ/)"),
     (r"\bCrawley\b", "[Crawley](/kɹˈɔːli/)"),
     (r"\bGamber\b", "[Gamber](/ɡˈæmbə/)"),
@@ -63,7 +68,7 @@ LEXICON = [
 
 
 def blocks():
-    """{'4.3': [paragraph, ...]} from the ### blocks of narration.md."""
+    """{'4.3': [paragraph, ...]} from the ### blocks of narration-20.md."""
     out, key, lines = {}, None, []
     def flush():
         if key:
