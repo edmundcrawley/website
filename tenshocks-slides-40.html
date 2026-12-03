@@ -360,24 +360,13 @@ scene("Keynes",sc=>{
   const Q=words(sc,[["“There are not many people who will alter their way of living because",null],["the rate of interest has fallen from 5 to 4 per cent,","rate"],
     ["if their",null],["aggregate income is the same as before.”","inc"]],{x:172,y:452,size:54,w:1560,italic:true});Q.d.style.lineHeight="1.3";
   const qa=txt(sc.el,"John Maynard Keynes, <i>The General Theory of Employment, Interest and Money</i> (1936), ch. 8",{x:172,y:672,size:TS.note,color:"muted"});
-  /* Keynes's chain: rates reach consumption through investment and income */
+  /* Keynes's point: rates reach consumption through income */
   const kT=txt(sc.el,"Interest rates still matter, but <b style='font-weight:600'>through income</b>",{x:128,y:790,size:TS.body});
-  const NODES=[["interest rates ↑",290,"rate"],["investment ↓",250,null],["income ↓",200,"inc"],["consumption ↓",280,"cons"]],GAP=118,NY=912,NH=76;
-  let x=128;const nodes=NODES.map(([t,w,c])=>{const g=S("g",{},sc.svg);
-    S("rect",{x,y:NY-NH/2,width:w,height:NH,rx:16,style:"fill:var(--surface);stroke:var(--"+(c||"muted")+");stroke-width:"+(c?2.5:1.8)},g);
-    const tt=S("text",{x:x+w/2,y:NY+11,"text-anchor":"middle","font-size":TS.label+2,"font-weight":c?500:400,style:"fill:var(--"+(c||"fg")+")"},g);tt.textContent=t;
-    const n={g,x0:x,x1:x+w};x+=w+GAP;return n;});
-  const arrows=nodes.slice(0,-1).map((n,k)=>wire(sc.svg,"M"+(n.x1+14)+","+NY+" L"+(nodes[k+1].x0-14)+","+NY,"muted",3));
-  const chainP=S("path",{d:"M"+nodes[0].x1+","+NY+" L"+nodes[3].x0+","+NY,style:"fill:none;stroke:none"},sc.svg);
   sc.steps.push((tl,L)=>{fin(tl,hd,L);fin(tl,[kC,cT],L+"+=.3",{st:.15});
-    tl.set([kK,bar,...Q.w,qa,kT,...nodes.map(n=>n.g),...arrows.flatMap(a=>[a.p,a.h])],{opacity:0},0);});
+    tl.set([kK,bar,...Q.w,qa,kT],{opacity:0},0);});
   sc.steps.push((tl,L)=>{tl.to([kC,cT],{opacity:.4,duration:.5},L);fin(tl,kK,L+"+=.2",{dy:0});
     tl.fromTo(bar,{opacity:0,scaleY:0,transformOrigin:"50% 0%"},{opacity:1,scaleY:1,duration:.6,ease:E},L+"+=.3");
-    tl.fromTo(Q.w,{opacity:0,y:10},{opacity:1,y:0,duration:.45,ease:E,stagger:.07},L+"+=.5");fin(tl,qa,L+"+=2.8",{dy:0});});
-  sc.steps.push((tl,L)=>{fin(tl,kT,L);
-    nodes.forEach((n,k)=>{const at=L+"+="+(.4+k*.45).toFixed(2);tl.fromTo(n.g,{opacity:0,x:-16},{opacity:1,x:0,duration:.45,ease:E},at);
-      if(k){const a=arrows[k-1];tl.set([a.p,a.h],{opacity:1},at+"-=.2");draw(tl,a.p,at+"-=.2",.3);}});
-    pulseAlong(tl,chainP,pdot(sc.svg,"inc",12),L+"+=2.2",1.6);});
+    tl.fromTo(Q.w,{opacity:0,y:10},{opacity:1,y:0,duration:.45,ease:E,stagger:.07},L+"+=.5");fin(tl,qa,L+"+=2.8",{dy:0});fin(tl,kT,L+"+=3.4");});
 });
 
 /* ================= Opening, shared pieces ================= */
@@ -450,7 +439,7 @@ scene("The question",sc=>{
   const col=COLS.map(([h,d],k)=>{const x=128+k*(CW+64);
     return [S("rect",{x,y:722,width:CW,height:4,rx:2,style:"fill:var(--"+(k===2?"cons":"fg")+")"},sc.svg),
       txt(sc.el,h,{x,y:746,size:TS.body,weight:500}),txt(sc.el,d,{x,y:808,size:TS.sub,w:CW})];});
-  const ask=txt(sc.el,"Taking the micro evidence seriously, what do the macro data say?",{x:1280,y:808,size:TS.sub,w:CW,italic:true,color:"muted"});
+  const ask=txt(sc.el,"Imposing as little theory as possible, how large is the direct channel?",{x:1280,y:808,size:TS.sub,w:CW,italic:true,color:"muted"});
   const ans=txt(sc.el,"Keynes was right: <span style='font-weight:600'>no direct response</span>. Transmission to households is <span style='font-weight:600'>all indirect</span>",{x:1280,y:808,size:TS.sub,w:CW});
   const {to,pulse}=T;
   sc.steps.push((tl,L)=>{fin(tl,hd,L);
@@ -481,11 +470,9 @@ scene("Existing evidence",sc=>{
     const t=txt(sc.el,h,{x:x+32,y:CT+52,size:TS.body,weight:500});
     let y=CT+132;const b=items.map(([s,n])=>{const e=bullet(sc,s,{x:x+32,y,size:BS,w:CW-64});y+=n*BS*1.25+22;return e;});
     return [card,bar,t,...b];});
-  const lpt=txt(sc.el,"Closest to us: Liu, Plagborg-Møller and Tan (2026) estimate the household block under rational expectations. "+
-    "We add microdata for income, departures from full information, and non-parametric estimates of both Jacobians",{x:128,y:872,size:TS.label,w:1664,color:"muted"});
-  sc.steps.push((tl,L)=>{fin(tl,hd,L);fin(tl,cols[0],L+"+=.3",{st:.08});tl.set([...cols[1],...cols[2],lpt],{opacity:0},0);});
+  sc.steps.push((tl,L)=>{fin(tl,hd,L);fin(tl,cols[0],L+"+=.3",{st:.08});tl.set([...cols[1],...cols[2]],{opacity:0},0);});
   sc.steps.push((tl,L)=>{fin(tl,cols[1],L,{st:.08});});
-  sc.steps.push((tl,L)=>{fin(tl,cols[2],L,{st:.08});fin(tl,lpt,L+"+=.8",{dy:0});});
+  sc.steps.push((tl,L)=>{fin(tl,cols[2],L,{st:.08});});
 },{backup:"20"});
 
 /* ================= B. The approach ================= */
@@ -1695,9 +1682,9 @@ scene("Near rationality",sc=>{
   const q=txt(sc.el,"“The theory as it stands provides few predictions about the relationship between aggregate consumption and asset price or aggregate quantity fluctuations that are robust to $1 ‘mistakes’ or misspecifications”",{x:172,y:582,size:38,w:1600,italic:true});q.style.lineHeight="1.3";
   const kP=kicker(sc,"Popular advice",128,780,"inc");
   const tP=txt(sc.el,"Financial advice books say nothing about adjusting spending when interest rates change (Choi, 2022)",{x:128,y:826,size:TS.body,w:1664});
-  sc.steps.push((tl,L)=>{fin(tl,hd,L);fin(tl,[kN,tN],L+"+=.3",{st:.15});tl.set([big,bigN,bar,q,kP,tP],{opacity:0},0);});
-  sc.steps.push((tl,L)=>{tl.fromTo(big,{opacity:0,scale:.9,transformOrigin:"0% 50%"},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},L);fin(tl,bigN,L+"+=.4",{dy:0});});
-  sc.steps.push((tl,L)=>{tl.fromTo(bar,{opacity:0,scaleY:0,transformOrigin:"50% 0%"},{opacity:1,scaleY:1,duration:.5,ease:E},L);fin(tl,q,L+"+=.2");});
+  sc.steps.push((tl,L)=>{fin(tl,hd,L);fin(tl,[kN,tN],L+"+=.3",{st:.15});tl.set([big,bigN,bar,q,kP,tP],{opacity:0},0);
+    tl.fromTo(big,{opacity:0,scale:.9,transformOrigin:"0% 50%"},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},L+"+=.8");fin(tl,bigN,L+"+=1.2",{dy:0});
+    tl.fromTo(bar,{opacity:0,scaleY:0,transformOrigin:"50% 0%"},{opacity:1,scaleY:1,duration:.5,ease:E},L+"+=1.5");fin(tl,q,L+"+=1.7");});
   sc.steps.push((tl,L)=>{tl.to([kN,tN,big,bigN,bar,q],{opacity:.45,duration:.5},L);fin(tl,[kP,tP],L+"+=.2",{st:.15});});
 },{backup:"20"});
 
@@ -1721,7 +1708,7 @@ scene("Conclusions",sc=>{
   const rows=[["No direct response","Across ten shocks and two methods, consumption does not respond directly to interest rates: the data rule out the full-information HANK response","rate",0,262,3],
     ["HANK","Heterogeneity and borrowing constraints aren’t enough: the model needs an extra friction (extreme stickiness, myopia, or an equivalent)","cons",1,262,3],
     ["Forward guidance puzzle","Households don’t react to future rates, so the puzzle largely goes away","inc",0,472,2],
-    ["Transmission","Rates reach spending through investment, jobs and income: the firm side carries the weight","fg",1,472,2]];
+    ["Transmission","Rates reach spending through investment, jobs and income","fg",1,472,2]];
   const els=rows.map(([a,b,c,k,y,n])=>{const x=128+k*(CW+64);return [S("rect",{x,y:y+6,width:6,height:BOFF+n*LH-4,rx:3,style:"fill:var(--"+c+")"},sc.svg),
     txt(sc.el,a,{x:x+40,y:y-4,size:HS,weight:500}),txt(sc.el,b,{x:x+40,y:y+BOFF,size:BS,w:CW-40,color:"muted"})];});
   /* Keynes, again: a different passage from the one on the opening slide, from the same chapter */
@@ -1732,10 +1719,7 @@ scene("Conclusions",sc=>{
   const qa=txt(sc.el,"John Maynard Keynes, <i>The General Theory</i> (1936), ch. 8",{x:172,y:856,size:TS.note,color:"muted"});
   const fin_=txt(sc.el,"Ten shocks later, the data agree",{x:172,y:920,size:TS.body,weight:500});
   const ty=txt(sc.el,"Thank you",{x:1792,y:916,anchor:"tr",size:TS.body+6,italic:true,color:"muted"});
-  sc.steps.push((tl,L)=>{fin(tl,hd,L,{st:.12});fin(tl,els[0],L+"+=.4",{st:.1});tl.set([...els.slice(1).flat(),kK,bar,...Q.w,qa,fin_,ty],{opacity:0},0);});
-  sc.steps.push((tl,L)=>{fin(tl,els[1],L,{st:.1});});
-  sc.steps.push((tl,L)=>{fin(tl,els[2],L,{st:.1});});
-  sc.steps.push((tl,L)=>{fin(tl,els[3],L,{st:.1});});
+  sc.steps.push((tl,L)=>{fin(tl,hd,L,{st:.12});els.forEach((e,k)=>fin(tl,e,L+"+="+(.4+k*.25).toFixed(2),{st:.1}));tl.set([kK,bar,...Q.w,qa,fin_,ty],{opacity:0},0);});
   sc.steps.push((tl,L)=>{fin(tl,kK,L,{dy:0});tl.fromTo(bar,{opacity:0,scaleY:0,transformOrigin:"50% 0%"},{opacity:1,scaleY:1,duration:.6,ease:E},L+"+=.1");
     tl.fromTo(Q.w,{opacity:0,y:10},{opacity:1,y:0,duration:.4,ease:E,stagger:.05},L+"+=.3");fin(tl,qa,L+"+=2.2",{dy:0});fin(tl,fin_,L+"+=2.6");fin(tl,ty,L+"+=3.2",{dy:0});});
 });
