@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Holly and the Ivy · Bradley Lane Christmas Concert</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #161412; --paper: #FDF6DB; --card: #211e1b; --line: #3a3530; --muted: #b9b09a;
+          --holly: #c8463c; --pine: #5f9e6e; --gold: #e2b44a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: Rockwell, "Roboto Slab", Georgia, serif; line-height: 1.45; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 120px; }
+  a { color: var(--paper); }
+  header { text-align: center; margin-bottom: 26px; }
+  .k { letter-spacing: .2em; font-size: 14px; color: var(--muted); }
+  h1 { font-weight: 800; font-size: clamp(32px, 6.5vw, 56px); margin: 4px 0 6px; line-height: 1.05; }
+  header p { margin: 4px auto; max-width: 640px; color: var(--muted); }
+
+  .how { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 22px 0 34px; font-size: 15px; }
+  .how h2 { font-size: 17px; margin: 0 0 8px; }
+  .how ul { margin: 0; padding-left: 20px; } .how li { margin: 4px 0; }
+  .lv { display: inline-block; font-size: 12px; font-weight: 500; letter-spacing: .04em; padding: 2px 9px; border-radius: 20px; white-space: nowrap; vertical-align: 1px; }
+  .lv.be { background: #1f3326; color: #a9dbb5; } .lv.new { background: #3a3018; color: #f3d58a; }
+
+  section.piece { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 18px; margin: 0 0 30px; border-top: 6px solid var(--holly); }
+  .ph { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+  .ph h2 { font-size: clamp(26px, 4.6vw, 36px); font-weight: 800; margin: 0; }
+  .meta { color: var(--muted); font-size: 15px; }
+  .tag { margin: 6px 0 16px; font-size: 17px; }
+  .top { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 30px; font-weight: 800; font-size: 15px; text-decoration: none; border: 2px solid var(--paper); cursor: pointer; font-family: inherit; }
+  .btn.solid { background: var(--paper); color: var(--ink); } .btn.line { background: transparent; color: var(--paper); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.part { font-weight: 800; white-space: nowrap; }
+  td.role { color: #e9e1c7; } td.role .lv { margin-right: 6px; }
+  td.dl { white-space: nowrap; text-align: right; }
+  .chip { display: inline-block; margin: 2px 0 2px 6px; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; background: #2a2622; }
+  .chip:hover { border-color: var(--paper); }
+  .chip.playing { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  .plan { margin-top: 20px; }
+  .plan h3, .notes h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .plan td:first-child { white-space: nowrap; color: var(--muted); }
+  .plan strong { color: var(--gold); }
+
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+  .notes div { border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+  .notes ul { margin: 0; padding-left: 18px; } .notes li { margin: 5px 0; }
+  .good { background: #1b2a20; } .good h3 { color: #a9dbb5; }
+  .warn { background: #2e2119; } .warn h3 { color: #f0c58a; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; }
+
+  #player { position: fixed; left: 0; right: 0; bottom: 0; background: #0d0c0b; border-top: 1px solid var(--line); padding: 10px 16px; display: none; z-index: 5; }
+  #player.on { display: block; }
+  #player .in { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  #player .t { font-size: 14px; min-width: 0; flex: 0 1 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #player audio { flex: 1; min-width: 0; height: 40px; }
+  #player button { background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; padding: 0 4px; }
+
+  @media (max-width: 700px) {
+    section.piece { padding: 18px 14px 14px; }
+    .notes { grid-template-columns: 1fr; }
+    .parts thead { display: none; }
+    .parts tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .parts tr:last-child { border-bottom: 0; }
+    .parts td { border: 0; padding: 0; }
+    .parts td.dl { grid-column: 1 / -1; text-align: left; white-space: normal; margin-top: 6px; }
+    .chip { margin: 2px 6px 2px 0; }
+    #player .in { flex-wrap: wrap; gap: 4px 10px; } #player .t { flex-basis: calc(100% - 40px); }
+  }
+</style></head>
+<body><main>
+<header>
+  <div class="k">BRADLEY LANE · CHRISTMAS 2026</div>
+  <h1>The Holly and the Ivy</h1>
+  <p>The Cheetah Singers with recorder and piano. The familiar English carol tune, with the Cheetah Singers' own words. Find your part, print it, practise along with the audio.</p>
+</header>
+
+<div class="how">
+  <h2>How to use this page</h2>
+  <ul>
+    <li><strong>Singers:</strong> print the singers' sheet (tune and words, large print) and sing along with the <em>sing-along</em> track, which plays the tune loud with everything else quiet. Start with the <em>slow</em> version.</li>
+    <li><strong>Players:</strong> find your instrument, open your part (PDF) and print it. Practice tracks play your part loud with the others quiet, after one bar of clicks to count you in.</li>
+    <li>The audio is computer-generated, so use it for notes and timing, not for tone.</li>
+    <li>If you'd rather practise offline, tap a track and use the player's ⋮ menu (or right-click the button) to download it.</li>
+  </ul>
+</div>
+
+<section class="piece">
+  <div class="ph"><h2>The Holly and the Ivy</h2><span class="meta">G major · 3/4 · ♩ = 104 · 54 bars · about 1:40</span></div>
+  <p class="tag">Three times through a verse and a chorus. The recorder plays the introduction, rests in the verses so the words are heard, and joins the tune in every chorus. The piano has the tune on top all the way through.</p>
+  <div class="top">
+    <a class="btn solid trk" href="audio/full.mp3" data-t="The Holly and the Ivy: everything">▶ Listen to the whole piece</a>
+    <a class="btn line" href="pdf/00-full-score.pdf" target="_blank" rel="noopener">📄 Full score</a>
+  </div>
+
+  <table class="parts"><thead><tr><th>Part</th><th>Level &amp; what you play</th><th style="text-align:right">Music &amp; practice tracks</th></tr></thead><tbody>
+    <tr><td class="part">Singers</td>
+      <td class="role"><span class="lv be">Cheetah Singers · unison</span> <strong>The tune with the words</strong>, all the way through. Come in on “The” after the four-bar introduction: it's the same note the introduction ends on (G).</td>
+      <td class="dl"><a class="chip" href="pdf/voice.pdf" target="_blank" rel="noopener">📄 Words &amp; tune</a><a class="chip trk" href="audio/sing-along-slow-76bpm.mp3" data-t="The Holly and the Ivy: sing-along, slow">▶ Sing-along slow (76)</a><a class="chip trk" href="audio/sing-along.mp3" data-t="The Holly and the Ivy: sing-along">▶ Sing-along</a></td></tr>
+    <tr><td class="part">Recorder 1</td>
+      <td class="role"><span class="lv be">Descant recorder</span> The introduction tune, <strong>the tune in every chorus</strong> and the ending. Rests in the verses. Lowest note D, highest D.</td>
+      <td class="dl"><a class="chip" href="pdf/recorder-1.pdf" target="_blank" rel="noopener">📄 Part</a><a class="chip trk" href="audio/recorder-1-practice-slow-76bpm.mp3" data-t="The Holly and the Ivy: recorder 1 practice, slow">▶ Slow (76)</a><a class="chip trk" href="audio/recorder-1-practice.mp3" data-t="The Holly and the Ivy: recorder 1 practice">▶ Full speed</a></td></tr>
+    <tr><td class="part">Recorder 2</td>
+      <td class="role"><span class="lv new">Optional · beginner</span> Long notes on <strong>G, A and B only</strong> (left hand), the same 8 bars each time. Rests in verse 1. Nothing is missing if there's no second recorder.</td>
+      <td class="dl"><a class="chip" href="pdf/recorder-2.pdf" target="_blank" rel="noopener">📄 Part</a><a class="chip trk" href="audio/recorder-2-practice-slow-76bpm.mp3" data-t="The Holly and the Ivy: recorder 2 practice, slow">▶ Slow (76)</a><a class="chip trk" href="audio/recorder-2-practice.mp3" data-t="The Holly and the Ivy: recorder 2 practice">▶ Full speed</a></td></tr>
+    <tr><td class="part">Piano</td>
+      <td class="role"><span class="lv be">Hymn style</span> Four-part chords with <strong>the tune on top of the right hand</strong>, words under it and chord symbols above. Same chords every verse and chorus.</td>
+      <td class="dl"><a class="chip" href="pdf/piano.pdf" target="_blank" rel="noopener">📄 Part</a><a class="chip trk" href="audio/piano-practice-slow-76bpm.mp3" data-t="The Holly and the Ivy: piano practice, slow">▶ Slow (76)</a><a class="chip trk" href="audio/piano-practice.mp3" data-t="The Holly and the Ivy: piano practice">▶ Full speed</a></td></tr>
+  </tbody></table>
+
+  <div class="plan">
+    <h3>Who has the tune</h3>
+    <table><tbody>
+      <tr><td>Bars 1–4 · Introduction</td><td><strong>Recorder + piano</strong> play “Sweetly singing in the choir”. Singers come in on “The” at the end of bar 4.</td></tr>
+      <tr><td>Bars 5–12 · Verse 1</td><td><strong>Singers + piano</strong>. Recorders rest.</td></tr>
+      <tr><td>Bars 13–20 · Chorus</td><td><strong>Singers + recorder 1 + piano</strong>.</td></tr>
+      <tr><td>Bars 21–52 · Verses 2 and 3, choruses</td><td>The same again: recorder 1 rests in the verses and joins the choruses. Recorder 2 plays long notes.</td></tr>
+      <tr><td>Bars 53–54 · Ending</td><td><strong>Recorder + piano</strong> play “Sweetly singing in the choir” once more, slowing down.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="plan">
+    <h3>The words</h3>
+    <table><tbody>
+      <tr><td>Verse 1</td><td>The holly and the ivy, / When they are both full grown, / Of all the trees in the world, / Holly's beauty is its own.</td></tr>
+      <tr><td>Chorus</td><td><em>The rising of the sun, / As bright as any fire, / The playing of the organ, / Sweetly singing in the choir.</em></td></tr>
+      <tr><td>Verse 2</td><td>The holly bears a blossom, / As white as lily flowers, / And kindness it is all around, / And lo-o-ve is ours.</td></tr>
+      <tr><td>Chorus</td><td><em>The rising of the sun…</em></td></tr>
+      <tr><td>Verse 3</td><td>The holly bears a prickle / As sharp as any thorn, / But the bush it looks so pretty, / In the afternoon and morn.</td></tr>
+      <tr><td>Chorus</td><td><em>The rising of the sun…</em></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="notes">
+    <div class="good"><h3>What works</h3><ul>
+      <li>The tune is the one everyone knows, note for note, and the piano always has it on top, so the singers are never on their own.</li>
+      <li>Every verse and chorus uses the same chords, so once you've learned 8 bars you've learned the piece.</li>
+      <li>The recorder stays out of the verses, so the words come through clearly.</li>
+      <li>Recorder 2 is optional: the piece is complete without it.</li>
+    </ul></div>
+    <div class="warn"><h3>Watch out for</h3><ul>
+      <li>It's in 3, so count “1, 2, 3”. Every line starts on beat 3 (“The…”, “As…”, “And…”).</li>
+      <li>Singers: the top E on “i-vy”, “an-y” and “lil-y” is short and light. Don't push it.</li>
+      <li>“And lo-o-ve is ours” stretches “love” over three notes, as on the song sheet.</li>
+      <li>Recorder 1 plays a C where the singers have the top E (too high on a descant). That's deliberate.</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer>The Holly and the Ivy is a traditional English carol (tune collected by Cecil Sharp). Words: the Cheetah Singers' version. Arranged for this concert.</footer>
+</main>
+
+<div id="player"><div class="in"><span class="t" id="ptitle"></span><audio id="audio" controls preload="none"></audio><button id="pclose" aria-label="Close player">×</button></div></div>
+
+<script>
+const player = document.getElementById("player"), audio = document.getElementById("audio"), ptitle = document.getElementById("ptitle");
+let current = null;
+document.addEventListener("click", e => {
+  const t = e.target.closest("a.trk");
+  if (!t || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (current === t) { audio.paused ? audio.play() : audio.pause(); return; }
+  if (current) current.classList.remove("playing");
+  current = t; t.classList.add("playing");
+  audio.src = t.getAttribute("href"); ptitle.textContent = t.dataset.t;
+  player.classList.add("on"); audio.play();
+});
+audio.addEventListener("ended", () => current && current.classList.remove("playing"));
+document.getElementById("pclose").onclick = () => { audio.pause(); player.classList.remove("on"); if (current) current.classList.remove("playing"); current = null; };
+</script>
+</body></html>
