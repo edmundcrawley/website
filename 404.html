@@ -2,6 +2,13 @@
 <html lang="en-US">
 <head>
     <meta charset="utf-8">
+    <!-- GitHub Pages addresses are case sensitive: send /learntoski, /LEARNTOSKI etc. to the game -->
+    <script>
+        (function() {
+            var m = /^\/learntoski(\/.*)?$/i.exec(location.pathname);
+            if (m && !/^\/LearnToSki(\/|$)/.test(location.pathname)) location.replace('/LearnToSki' + (m[1] || '/') + location.search + location.hash);
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>Page Not Found &mdash; Edmund S. Crawley</title>
