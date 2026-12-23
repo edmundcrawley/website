@@ -2,11 +2,26 @@
 <html lang="en-US">
 <head>
     <meta charset="utf-8">
-    <!-- GitHub Pages addresses are case sensitive: send /learntoski, /LEARNTOSKI etc. to the game -->
+    <!-- GitHub Pages addresses are case sensitive. This looks the address up in the site's list of files, ignoring capitals, and goes to the right one.
+         The list comes from GitHub, so new pages need nothing added here. -->
     <script>
         (function() {
-            var m = /^\/learntoski(\/.*)?$/i.exec(location.pathname);
-            if (m && !/^\/LearnToSki(\/|$)/.test(location.pathname)) location.replace('/LearnToSki' + (m[1] || '/') + location.search + location.hash);
+            var root = document.documentElement, here = location.pathname, show = function() { root.style.visibility = ''; };
+            var go = function(path) { location.replace(path + location.search + location.hash); };
+            var ski = /^\/learntoski\/?$/i.test(here);
+            if (ski) return go('/LearnToSki/');
+            var want; try { want = decodeURIComponent(here).toLowerCase().replace(/^\/+|\/+$/g, ''); } catch (e) { return; }
+            root.style.visibility = 'hidden'; setTimeout(show, 3000);
+            fetch('https://api.github.com/repos/edmundcrawley/website/git/trees/main?recursive=1').then(function(r) { return r.json(); }).then(function(d) {
+                var tries = [want, want + '/index.html', want + '.html'], found = {};
+                d.tree.forEach(function(f) { if (f.type === 'blob') found[f.path.toLowerCase()] = f.path; });
+                for (var i = 0; i < 3; i++) {
+                    var f = found[tries[i]]; if (!f) continue;
+                    var to = '/' + f.replace(/(^|\/)index\.html$/, '$1').split('/').map(encodeURIComponent).join('/');
+                    if (to !== here) return go(to);
+                }
+                show();
+            }).catch(show);
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
