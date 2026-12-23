@@ -1,0 +1,32 @@
+{
+ "wall": [
+  "sofa.jpg",
+  "top.jpg",
+  "castle.jpg",
+  "wheel.jpg",
+  "diner.jpg",
+  "cellos.jpg",
+  "glasses.jpg",
+  "balance.jpg",
+  "pizza1.jpg",
+  "ride.jpg",
+  "lunch.jpg",
+  "tower.jpg",
+  "newyear.jpg",
+  "beach.jpg",
+  "pizza2.jpg"
+ ],
+ "cup": [
+  "wheel.jpg",
+  "glasses.jpg",
+  "castle.jpg"
+ ],
+ "pizza": "pizza1.jpg",
+ "balance": "balance.jpg",
+ "treat": "diner.jpg",
+ "turn": "wheel.jpg",
+ "ride": "ride.jpg",
+ "cello": "cellos.jpg",
+ "top": "top.jpg",
+ "love": "sofa.jpg"
+}
