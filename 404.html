@@ -10,6 +10,7 @@
             var go = function(path) { location.replace(path + location.search + location.hash); };
             var ski = /^\/learntoski\/?$/i.test(here);
             if (ski) return go('/LearnToSki/');
+            if (here !== '/CrawleyFamilyTree/' && /^\/crawleyfamilytree(\/index\.html)?\/?$/i.test(here)) return go('/CrawleyFamilyTree/');
             var want; try { want = decodeURIComponent(here).toLowerCase().replace(/^\/+|\/+$/g, ''); } catch (e) { return; }
             root.style.visibility = 'hidden'; setTimeout(show, 3000);
             fetch('https://api.github.com/repos/edmundcrawley/website/git/trees/main?recursive=1').then(function(r) { return r.json(); }).then(function(d) {
