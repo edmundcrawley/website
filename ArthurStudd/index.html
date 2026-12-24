@@ -4,26 +4,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arthur Studd, Painter</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="A thirteen-minute film about the painter Arthur Studd, 1863–1919.">
+<meta name="description" content="A film about the painter Arthur Studd, 1863–1919, with every picture by him that could be traced and the research behind it.">
 <meta property="og:title" content="Arthur Studd, Painter, 1863–1919">
-<meta property="og:description" content="A thirteen-minute film.">
+<meta property="og:description" content="A film of thirteen minutes, and every picture by him that could be traced.">
 <meta property="og:image" content="https://edmundcrawley.com/ArthurStudd/poster.jpg">
 <meta property="og:url" content="https://edmundcrawley.com/ArthurStudd/">
 <meta property="og:type" content="video.other">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; background: #0e0f12; color: #ece4d2; font-family: Georgia, "Times New Roman", serif; text-align: center; }
-  main { max-width: 1280px; margin: 0 auto; padding: 36px 16px 48px; }
-  h1 { font-weight: 400; font-size: clamp(30px, 5vw, 54px); margin: 0; line-height: 1.15; }
-  h1 + p { font-style: italic; color: #beb096; font-size: clamp(17px, 2.2vw, 22px); margin: 8px 0 28px; }
-  video { width: 100%; height: auto; display: block; background: #000; aspect-ratio: 16 / 9; }
-  .note { color: #a89c86; font-size: 16px; line-height: 1.5; margin: 24px auto 0; max-width: 44em; }
-  a { color: #d4c4a4; }
-</style></head>
-<body><main>
-  <h1>Arthur Studd</h1>
-  <p>Painter, 1863–1919</p>
-  <video controls playsinline preload="metadata" poster="poster.jpg"><source src="ArthurStudd.mp4" type="video/mp4"></video>
-  <p class="note">A film of thirteen minutes, with sound. Music: Erik Satie, Gymnopédie No. 1, played by Daria Baiocchi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, excerpts).</p>
-</main></body></html>
+<link rel="preload" href="f/d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='18' fill='%23e9cfc8'/%3E%3Crect y='17' width='32' height='15' fill='%23b3a7c1'/%3E%3Cpath d='M4 17h24v-3h-9l-2-4-2 4H4z' fill='%23a8432c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<header class="hero" id="film">
+  <div class="name"><h1>Arthur Studd</h1><p>Painter, 1863–1919</p></div>
+  <div class="screen">
+    <video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="ArthurStudd.mp4" type="video/mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English"></video>
+    <button id="play" type="button" aria-label="Play the film"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 15v30l25-15z"/></svg><span>Play the film</span></button>
+  </div>
+  <nav class="chapters" id="chapters" aria-label="Chapters of the film"></nav>
+  <div class="under">
+    <p id="onscreen" aria-live="off">A film of thirteen minutes, with sound.</p>
+    <div><button type="button" id="cc" aria-pressed="false">Subtitles</button><button type="button" id="readbtn" aria-expanded="false" aria-controls="read">Read the words</button></div>
+  </div>
+  <div id="read" class="read" hidden tabindex="0" aria-label="The words of the film"></div>
+</header>
+
+<nav class="jump" aria-label="On this page"><a href="#film">Film</a><a href="#paintings">Paintings</a><a href="#found">A title restored</a><a href="#life">Life</a><a href="#letters">Letters</a><a href="#circle">Friends</a><a href="#critics">Critics</a><a href="#wye">The Wye</a><a href="#will">The will</a><a href="#lost">Lost works</a><a href="#sources">Sources</a></nav>
+
+<main>
+<section class="wall" id="paintings">
+  <div class="head"><h2>The paintings</h2>
+  <p>He painted small, often on wooden panels hardly bigger than a postcard, and most of them are now scattered among private owners. These are the <b id="total">58</b> pictures by him of which a photograph could be found. Choose one to look closely.</p></div>
+  <form class="tools" id="tools" onsubmit="return false">
+    <label class="search"><span>Search</span><input id="q" type="search" placeholder="Venice, blossom, Tate, 1907…" autocomplete="off"></label>
+    <label class="order"><span>Order</span><select id="sort"><option value="hang">As hung</option><option value="date">By date</option><option value="title">By title</option><option value="light">Light to dark</option></select></label>
+    <fieldset id="places"><legend>Place</legend></fieldset>
+    <fieldset id="kinds"><legend>Subject</legend></fieldset>
+    <fieldset id="colours"><legend>Colour</legend></fieldset>
+    <button type="button" id="size" aria-pressed="false">Show at true relative size</button>
+  </form>
+  <p class="count" id="count" role="status"></p>
+  <div class="hang" id="hang"></div>
+  <p class="sizenote" id="sizenote" hidden>Only the pictures whose measurements are recorded are shown here, all to the same scale, beside an ordinary postcard.</p>
+</section>
+
+<section class="found" id="found">
+  <div class="compare" id="compare"><img src="x/red-now.jpg" alt="The Red Brick House in colour: a red Venetian house front above dark green water" loading="lazy" width="1000" height="1737"><img class="old" src="x/red-1909.jpg" alt="The same picture as printed in black and white in 1909" loading="lazy" width="1000" height="1737"><i aria-hidden="true"></i><input id="wipe" type="range" min="0" max="100" value="52" aria-label="Move between the 1909 plate and the painting in colour"></div>
+  <div class="prose">
+    <h2>A title restored</h2>
+    <p>In August 1909 <i>The Studio</i> printed three of Studd’s pictures in black and white. One was <i>The Red Brick House</i>. After that it drops out of sight.</p>
+    <p>In November 2025 a London saleroom sold a canvas of a house on a canal. It was signed by Studd and had no title, so the catalogue called it “Venetian scene”.</p>
+    <p>They are the same picture. The mother and child at the window, the woman on the step, the oval grille, the patches of fallen plaster and the signature all agree. Drag across the picture to compare them.</p>
+    <p>We made the match while putting this page together, by comparing photographs. The saleroom and the owner have not been asked about it.</p>
+    <button type="button" data-work="red-brick-house">See it with its details</button>
+  </div>
+</section>
+
+<section class="life" id="life">
+  <div class="head"><h2>His life</h2><div class="arrows"><button type="button" id="prev" aria-label="Earlier">←</button><button type="button" id="next" aria-label="Later">→</button></div></div>
+  <div class="years" id="years"></div>
+  <ol class="strip" id="strip" tabindex="0" aria-label="His life, year by year"></ol>
+</section>
+
+<section class="letters" id="letters">
+  <div class="head"><h2>“My dear Peter”</h2>
+  <p>His friends called him Peter. About forty letters between Studd and Whistler’s household survive, most of them in Glasgow. These are the lines that tell the story.</p></div>
+  <div class="post" id="post"></div>
+  <p class="small">Texts from <a href="https://www.whistler.arts.gla.ac.uk/correspondence/">The Correspondence of James McNeill Whistler</a>, University of Glasgow. Some are shortened. Whistler’s letters to Studd are known mostly from copies made by his sister-in-law.</p>
+</section>
+
+<section class="circle" id="circle">
+  <div class="head"><h2>The people round him</h2></div>
+  <div class="people" id="people"></div>
+</section>
+
+<section class="critics" id="critics">
+  <div class="head"><h2>What the critics said</h2><p>He showed his work for at least fifteen years, and his notices got better as he went on.</p></div>
+  <div class="notices">
+    <article><h3>1896</h3><h4>Goupil Gallery, London</h4><blockquote>In his coloured works Mr. Studd is scarcely so successful: their composition is too laboriously simple; the effort to be plain results in being dull.</blockquote><p>The <i>Illustrated London News</i> preferred his drawings of Breton women at work. It ended kindly: “he obviously has a teachable spirit”. Whistler came to see the show and liked it.</p></article>
+    <article><h3>1899 and 1901</h3><h4>International Society, Knightsbridge</h4><p>Whistler was president. In 1899 Studd sent his South Seas pictures, among them <i>The Kava Bowl</i> and <i>A Samoan Girl</i>. In 1901 he sent <i>Hampton Court</i> and <i>The Pink Brocade</i>.</p></article>
+    <article><h3>1906</h3><h4>Baillie Gallery, Baker Street</h4><blockquote>A prevalent note of refinement marked all the artist’s work, harmony of colour being striven for and attained, but without loss of directness and vitality.</blockquote><p><i>The Studio</i>. He shared the gallery with J. D. Fergusson, later one of the Scottish Colourists.</p></article>
+    <article><h3>1907</h3><h4>Paris</h4><blockquote>All painters have painted Venice, and still do. But the one who has best grasped the truth of it, and expressed its charm, may well be Arthur Studd.</blockquote><p><i>L’Art et les artistes</i>, translated. An exhibition list also has him at Mannheim that summer.</p></article>
+    <article class="wide"><h3>1909</h3><h4>Alpine Club Gallery, London</h4><blockquote>Mr. Studd is in love with Venice, and it is to her service that the chief part of his talent has been devoted. Instead of the numberless gems of every hue, he has chosen the opal alone as the symbol of her beauty.</blockquote><p><i>The Studio</i>. The gallery held concerts among the pictures. Elena Gerhardt was to sing at the first, on 9 June, and Studd’s friend Rudolf Zwintscher to play the piano.</p></article>
+    <article><h3>1967</h3><h4>Magdalene Street Gallery, Cambridge</h4><p>Nearly fifty years after his death, a small gallery near his old college hung at least thirty-three of his pictures. Some still carry its labels on the back.</p></article>
+  </div>
+</section>
+
+<section class="wye" id="wye">
+  <div class="prose">
+    <h2>The night on the Wye</h2>
+    <p>On Monday 21 August 1899 Studd joined some old friends, the Crawleys, for what he called “a row by moonlight on the Wye”. Three of them drowned.</p>
+    <dl>
+      <dt>About 6.30</dt><dd>Charles and Augusta Crawley, Charles’s sisters Eliza, Sophie and Gertrude, and Studd leave Monmouth. The boatman, James Smith, is sixty-eight. A dog sits in the bow.</dd>
+      <dt>Dusk</dt><dd>They stop on the bank for supper. When they go on, between nine and ten, the tide has turned and is running down fast.</dd>
+      <dt>About 10</dt><dd>At the railway bridge above Tintern, Smith avoids the middle arch for fear of boulders. The boat strikes the timber guard of a pier, swings broadside and fills.</dd>
+      <dt>Minutes later</dt><dd>Studd gets Gertrude to the bank through deep mud. Sophie pulls herself out by the rushes. Studd runs half a mile for help.</dd>
+      <dt>4 in the morning</dt><dd>The searchers find a lady’s hat and a pair of oars. Charles, Augusta and Eliza are dead. Charles and Augusta leave two small children.</dd>
+      <dt>Saturday</dt><dd>About four hundred people come to the burial at Bryngwyn. Studd is among the mourners.</dd>
+    </dl>
+    <blockquote>The bravery of the ladies was extraordinary. They sat perfectly still till the boat went down.<cite>Studd at the inquest</cite></blockquote>
+    <p>The jury found accidental death. They said there should have been two boatmen, and a light on the bridge. The ironwork was taken down in the 1960s and only the abutments are left.</p>
+    <p>How Studd came to know the Crawleys is not recorded. Augusta’s sister was married to the history tutor at his Cambridge college, and that is the likeliest road.</p>
+    <p class="small">From the <a href="https://newspapers.library.wales/view/3743663/3743667/36">South Wales Daily News</a>, the <a href="https://newspapers.library.wales/view/4235451/4235455/58">County Observer</a>, the <a href="https://newspapers.library.wales/view/3463253/3463256/56">Evening Express</a> and the <a href="https://newspapers.library.wales/view/4339051/4339056/55">Western Mail</a>, August and September 1899.</p>
+  </div>
+  <figure><img src="abbey.jpg" alt="Tintern Abbey by moonlight" loading="lazy" width="1600" height="900"><figcaption>Tintern Abbey, a scene from the film. It is imagined in the colours of Studd’s pictures. It is not one of his works.</figcaption></figure>
+</section>
+
+<section class="will" id="will">
+  <div class="head"><h2>The will</h2><p>He made it on 9 January 1919 and died on the 26th, aged fifty-five. He left the nation six pictures, none of them his own.</p></div>
+  <div class="gift">
+    <figure><img src="x/girl.jpg" alt="Whistler, The Little White Girl" loading="lazy"><figcaption><b>The Little White Girl</b>Whistler, 1864. Now in the Tate</figcaption></figure>
+    <figure><img src="x/wheel.jpg" alt="Whistler, The Fire Wheel" loading="lazy"><figcaption><b>The Fire Wheel</b>Whistler, 1875. Now in the Tate</figcaption></figure>
+    <figure><img src="x/cremorne.jpg" alt="Whistler, Cremorne Lights" loading="lazy"><figcaption><b>Cremorne Lights</b>Whistler, 1872. Now in the Tate</figcaption></figure>
+    <figure><img src="x/puvis.jpg" alt="Puvis de Chavannes, Death and the Maidens" loading="lazy"><figcaption><b>Death and the Maidens</b>Puvis de Chavannes. National Gallery</figcaption></figure>
+  </div>
+  <p class="also">The other two were <i>Summer</i>, by Puvis, and <i>The Plum Tree</i>, by Charles Conder, a present from the painter.</p>
+  <div class="steps">
+    <article><h3>1894</h3><h4>Whistler asks</h4><blockquote>I wish you would promise me that, if ever you were to be persuaded to leave it away from your own family, you would never present it to any Gallery in England.</blockquote><p>Studd answered that he did not feel able to promise.</p></article>
+    <article><h3>1919</h3><h4>Studd decides</h4><blockquote>…with a direction that they are not to be hung in the Tate Gallery or anywhere else except the National Gallery…</blockquote><p>If the trustees refused, the three Whistlers were to go to his brother Herbert.</p></article>
+    <article><h3>Today</h3><h4>The Tate</h4><p>All three Whistlers belong to the gallery he ruled out by name. How the trustees dealt with his condition is not known. The papers are in the National Gallery’s archive, file NG14/32, and have not been digitised.</p></article>
+  </div>
+  <div class="bequests">
+    <p>He left an income for life to his housekeeper, Mrs Robins, and to his man, John Haigh. The pianist Rudolf Zwintscher was to have £100 a year if he gave up his German nationality within twelve months.</p>
+    <p>To John Kent Sanders, of Cleveland, Ohio, he left his Whistler prints, and the job of reading all his letters and papers and destroying whatever ought not to be kept. That may be why so little of his own writing is known.</p>
+  </div>
+</section>
+
+<section class="lost" id="lost">
+  <div class="head"><h2>Still missing</h2><p>These pictures are known from catalogues, letters and his will, but no photograph can be shown here. If one hangs on your wall, it would be good to know.</p></div>
+  <ul class="frames" id="frames"></ul>
+</section>
+
+<section class="sources" id="sources">
+  <div class="head"><h2>How we know, and what we do not</h2></div>
+  <div class="cols">
+    <div><h3>Open questions</h3><ul>
+      <li>Did he see Gauguin again in Tahiti? A New Zealand library record says so, without giving a source.</li>
+      <li>Was he in love with Stella Duckworth? Virginia Woolf thought so, writing about forty years later.</li>
+      <li>Did the accident change his painting? Nothing in the letters we have read says so.</li>
+      <li>What is in the four letters by him, dated 1905 and 1910, that are listed in Glasgow and Washington but not transcribed?</li>
+      <li>Do the Cambridge diaries of George Prothero mention him, or the Crawleys, in August 1899?</li></ul></div>
+    <div><h3>Where to read more</h3><ul>
+      <li><a href="https://www.whistler.arts.gla.ac.uk/correspondence/">Whistler’s correspondence</a>, University of Glasgow</li>
+      <li><a href="https://www.whistlerpaintings.gla.ac.uk/">Whistler’s paintings</a>, University of Glasgow</li>
+      <li><a href="https://archive.org/details/in.ernet.dli.2015.54075">William Rothenstein, <i>Men and Memories</i></a>, 1931</li>
+      <li><a href="https://archive.org/details/whistlerjournal00pennrich">E. R. and J. Pennell, <i>The Whistler Journal</i></a>, 1921</li>
+      <li><a href="https://archive.org/details/international-studio-us_1909-08_38_150"><i>The Studio</i>, August 1909</a>, with three plates</li>
+      <li><a href="https://archive.org/details/lartetlesartiste05dayouoft"><i>L’Art et les artistes</i>, 1907</a></li>
+      <li><a href="https://forestofdeanhistory.org.uk/learn-about-the-forest/tintern-railway-bridge/">Tintern railway bridge</a>, Forest of Dean Local History Society</li>
+      <li>His will, from the Probate Service</li></ul></div>
+    <div><h3>About the pictures and the film</h3><p>Studd died in 1919 and his paintings are out of copyright. The photographs come from museums, salerooms and dealers, credited beside each picture. Titles are theirs unless we say otherwise.</p><p>The moving scenes of the Wye, Tintern, India, Paris and the South Seas in the film are imagined. None of them is a picture by Studd.</p><p>Music: Erik Satie, <i>Gymnopédie No. 1</i>, played by Daria Baiocchi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, excerpts).</p></div>
+  </div>
+</section>
+</main>
+
+<dialog id="look" aria-labelledby="lt" tabindex="-1" autofocus>
+  <div class="stage" id="stage"><img id="li" alt=""></div>
+  <aside><h2 id="lt"></h2><p id="ld"></p><dl id="lf"></dl><p id="ln"></p><div id="lp" class="pal"></div><p id="ls"></p><button type="button" id="lw">See it in the film</button></aside>
+  <div class="bar"><button type="button" id="lprev" aria-label="Previous picture">←</button><span id="lc"></span><button type="button" id="lnext" aria-label="Next picture">→</button><button type="button" id="lz" aria-pressed="false">Look closer</button><button type="button" id="lx">Close</button></div>
+</dialog>
+<noscript><p>The film plays without JavaScript, but the gallery needs it.</p></noscript>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
