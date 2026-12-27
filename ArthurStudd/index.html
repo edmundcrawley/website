@@ -168,9 +168,24 @@
 
 <dialog id="look" aria-labelledby="lt" tabindex="-1" autofocus>
   <div class="stage" id="stage"><img id="li" alt=""></div>
-  <aside><h2 id="lt"></h2><p id="ld"></p><dl id="lf"></dl><div id="why" hidden><p id="sure"></p><button type="button" id="whybtn" aria-expanded="false" aria-controls="reasons">Why this date?</button><ul id="reasons" hidden></ul></div><p id="ln"></p><div id="lp" class="pal"></div><p id="ls"></p><button type="button" id="lw">See it in the film</button></aside>
+  <aside><h2 id="lt"></h2><p id="ld"></p><dl id="lf"></dl><div id="why" hidden><p id="sure"></p><button type="button" id="whybtn" aria-expanded="false" aria-controls="reasons">Why this date?</button><ul id="reasons" hidden></ul></div><p id="ln"></p><div id="lp" class="pal"></div><p id="ls"></p><button type="button" id="lw">See it in the film</button><button type="button" id="lsugg" class="slink">Know something about this picture?</button></aside>
   <div class="bar"><button type="button" id="lprev" aria-label="Previous picture">←</button><span id="lc"></span><button type="button" id="lnext" aria-label="Next picture">→</button><button type="button" id="lz" aria-pressed="false">Look closer</button><button type="button" id="lx">Close</button></div>
 </dialog>
+<button type="button" id="suggbtn" aria-haspopup="dialog">Got a suggestion?</button>
+<dialog id="sugg" aria-labelledby="stitle">
+  <form id="sform" novalidate>
+    <button type="button" id="sx">Close</button>
+    <h2 id="stitle">Got a suggestion?</h2><p id="sabout"></p>
+    <label for="stext">Your suggestion</label><textarea id="stext" rows="4" maxlength="10000" placeholder="Something to add, correct or explain better"></textarea>
+    <ul id="slist"></ul>
+    <div class="ways"><label for="sfiles">Add a document or picture</label><label for="ssnap" id="ssnaplabel" hidden>Take a photo</label><button type="button" id="scam" hidden>Take a photo</button>
+      <input id="sfiles" type="file" multiple accept="image/*,.heic,.pdf,.doc,.docx,.txt,audio/*,video/*"><input id="ssnap" type="file" accept="image/*" capture="environment" disabled></div>
+    <div id="slens" hidden></div>
+    <label for="sfrom">Your name</label><input id="sfrom" autocomplete="name" maxlength="200">
+    <button class="go" id="ssend">Send</button><p id="smsg" role="status">It goes privately to Edmund. Nothing appears on the site until he has looked at it.</p>
+  </form>
+  <div id="sdone" hidden><h2>Thank you</h2><p>It has arrived safely. Edmund will look at it soon.</p><button type="button" class="go" id="sok">Done</button></div>
+</dialog>
 <noscript><p>The film plays without JavaScript, but the gallery needs it.</p></noscript>
-<script src="data.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="app.js"></script><script src="suggest.js"></script>
 </body></html>
