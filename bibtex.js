@@ -1,12 +1,16 @@
 // Store all BibTeX entries in one place
 const bibtexEntries = {
-    'crawley2026stimulus': `@unpublished{crawley2026stimulus,
+    'crawley2026stimulus': `@techreport{crawley2026stimulus,
   title={When Stimulus Shows Up: Measurement and the Micro-Macro Consumption Puzzle},
   author={Crawley, Edmund and Gamber, William L. and Goodwin, William},
   year={2026},
-  month={November},
-  note={Working paper},
-  url={https://edmundcrawley.com/WhenStimulusShowsUp.pdf}
+  month={December},
+  number={2026-080},
+  series={Finance and Economics Discussion Series},
+  institution={Board of Governors of the Federal Reserve System},
+  type={Finance and Economics Discussion Series},
+  url={https://www.federalreserve.gov/econres/feds/when-stimulus-shows-up-measurement-and-the-micro-macro-consumption-puzzle.htm},
+  doi={10.17016/FEDS.2026.080}
 }`,
     'crawley2025households': `@techreport{crawley2025households,
   title={Household Consumption Does Not Respond Directly to Interest Rates: Evidence From 10 Macroeconomic Shocks},
@@ -33,16 +37,19 @@ const bibtexEntries = {
   url={https://doi.org/10.17016/FEDS.2026.036},
   doi={10.17016/FEDS.2026.036}
 }`,
-    'crawley2024income': `@techreport{crawley2024income,
+    'crawley2026income': `@incollection{crawley2026income,
   title={Income Shocks and Their Transmission into Consumption},
   author={Crawley, Edmund and Theloudis, Alexandros},
-  year={2024},
-  number={2024-038},
-  series={Finance and Economics Discussion Series},
-  institution={Board of Governors of the Federal Reserve System},
-  type={Finance and Economics Discussion Series},
-  url={https://doi.org/10.17016/FEDS.2024.038},
-  doi={10.17016/FEDS.2024.038}
+  booktitle={Elgar Encyclopedia of Consumption},
+  editor={Labeaga, Jos{\\'e} M. and Molina, Jos{\\'e} Alberto},
+  chapter={17},
+  pages={175--193},
+  publisher={Edward Elgar Publishing},
+  year={2026},
+  month={December},
+  isbn={9781800884748},
+  url={https://doi.org/10.4337/9781800884755.00024},
+  doi={10.4337/9781800884755.00024}
 }`,
     'carroll2023welfare': `@techreport{carroll2023welfare,
   title={Welfare and Spending Effects of Consumption Stimulus Policies},
